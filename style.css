@@ -265,14 +265,14 @@
 
   .main-content {
     grid-area: main;
-    padding: var(--space-6) max(var(--space-6), env(safe-area-inset-right, 0px)) var(--space-6) var(--space-6);
+    padding: clamp(1rem, 2.5vw, 1.5rem) max(clamp(1rem, 2.5vw, 1.5rem), env(safe-area-inset-right, 0px)) clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.5rem);
     min-inline-size: 0;
     container: dashboard / inline-size;
   }
 
   .shell-container {
     display: grid;
-    gap: var(--space-6);
+    gap: clamp(1.25rem, 2.5cqi, 1.75rem);
     align-content: start;
     max-inline-size: 90rem;
     margin-inline: auto;
@@ -291,6 +291,21 @@
     border-block-start: 1px solid var(--border-subtle);
     color: var(--text-muted);
     font-size: 0.875rem;
+  }
+
+  /* Tablet landscape: compact the sticky sidebar rail to preserve main workspace width */
+  @media (56rem <= width < 72rem) {
+    .app-shell {
+      grid-template-columns: minmax(12.5rem, 14rem) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      padding-inline: var(--space-3);
+    }
+
+    .topbar {
+      padding-inline: var(--space-5);
+    }
   }
 
   @media (width < 56rem) {
@@ -533,6 +548,11 @@
     min-inline-size: 0;
   }
 
+  .topbar-actions > search {
+    flex: 1 1 min(100%, 18rem);
+    min-inline-size: 0;
+  }
+
   .search-form {
     display: flex;
     flex-wrap: wrap;
@@ -540,8 +560,8 @@
   }
 
   .search-form input {
-    min-inline-size: 13rem;
-    flex: 1 1 13rem;
+    min-inline-size: 0;
+    flex: 1 1 min(100%, 12rem);
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -667,7 +687,7 @@
 
   .static-card-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
     gap: var(--space-3);
     padding-block-start: var(--space-3);
     border-block-start: 1px solid var(--border-subtle);
@@ -694,7 +714,7 @@
 
   .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
     align-items: start;
     gap: var(--space-4);
   }
@@ -829,7 +849,7 @@
 
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
     grid-template-rows: auto 1fr auto;
     gap: var(--space-4);
   }
@@ -877,7 +897,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  @container dashboard (inline-size >= 62rem) {
+  @container dashboard (inline-size >= 58rem) {
     .dashboard-panels {
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
       align-items: start;
@@ -888,7 +908,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: var(--space-4);
+    padding: clamp(1rem, 2.5cqi, 1.5rem);
     min-inline-size: 0;
   }
 
@@ -1464,6 +1484,48 @@
     color: var(--text-muted);
   }
 
+  /* Compact mobile container refinements */
+  @container dashboard (inline-size < 30rem) {
+    .hero-actions > *,
+    .form-buttons > * {
+      flex: 1 1 100%;
+    }
+
+    .form-actions {
+      align-items: stretch;
+    }
+
+    .form-buttons {
+      inline-size: 100%;
+    }
+  }
+
+  @media (width < 36rem) {
+    .topbar-actions {
+      inline-size: 100%;
+    }
+
+    .topbar-actions > .btn-primary {
+      inline-size: 100%;
+    }
+
+    .app-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .project-card {
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    }
+  }
+
   @media (forced-colors: active) {
     .nav-list a[aria-current="page"] {
       border: 2px solid Highlight;
@@ -1498,6 +1560,34 @@
 
     .skill-meter::-moz-meter-bar {
       background: Highlight;
+    }
+  }
+
+  @media print {
+    .sidebar,
+    .topbar,
+    .skip-link,
+    .hero-actions,
+    .contact-section,
+    .footer-links,
+    .skill-meter {
+      display: none;
+    }
+
+    .app-shell {
+      display: block;
+    }
+
+    .main-content {
+      padding: 0;
+    }
+
+    .panel,
+    .portfolio-hero,
+    .project-card,
+    .kpi-card {
+      break-inside: avoid;
+      box-shadow: none;
     }
   }
 }
