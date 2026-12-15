@@ -55,6 +55,12 @@
               </a>
             </li>
             <li>
+              <a href="#skills-activity">
+                <span class="nav-dot" aria-hidden="true">◇</span>
+                <span>Skills &amp; Activity</span>
+              </a>
+            </li>
+            <li>
               <a href="#deployments">
                 <span class="nav-dot" aria-hidden="true">◇</span>
                 <span>Deployments</span>
@@ -304,6 +310,113 @@
             </article>
           </div>
         </section>
+
+        <div class="skills-activity-grid" id="skills-activity">
+          <section class="panel" aria-labelledby="skills-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="skills-heading" class="section-heading">Technical Skills</h2>
+                <p class="section-subtitle">Native proficiency meters across core platform layers</p>
+              </div>
+              <span class="meta-tag">5 Core Areas</span>
+            </div>
+
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-heading">
+                  <label for="skill-html-css">Semantic HTML &amp; Modern CSS</label>
+                  <span>96%</span>
+                </div>
+                <meter id="skill-html-css" class="skill-meter" min="0" max="100" low="40" high="75" optimum="95" value="96">96%</meter>
+              </li>
+              <li class="skill-item">
+                <div class="skill-heading">
+                  <label for="skill-ts">TypeScript &amp; Web APIs</label>
+                  <span>92%</span>
+                </div>
+                <meter id="skill-ts" class="skill-meter" min="0" max="100" low="40" high="75" optimum="95" value="92">92%</meter>
+              </li>
+              <li class="skill-item">
+                <div class="skill-heading">
+                  <label for="skill-a11y">Accessibility &amp; Design Systems</label>
+                  <span>90%</span>
+                </div>
+                <meter id="skill-a11y" class="skill-meter" min="0" max="100" low="40" high="75" optimum="95" value="90">90%</meter>
+              </li>
+              <li class="skill-item">
+                <div class="skill-heading">
+                  <label for="skill-edge">Edge Runtimes &amp; CI/CD</label>
+                  <span>84%</span>
+                </div>
+                <meter id="skill-edge" class="skill-meter" min="0" max="100" low="40" high="75" optimum="95" value="84">84%</meter>
+              </li>
+              <li class="skill-item">
+                <div class="skill-heading">
+                  <label for="skill-obs">Observability &amp; Perf Profiling</label>
+                  <span>78%</span>
+                </div>
+                <meter id="skill-obs" class="skill-meter" min="0" max="100" low="40" high="75" optimum="95" value="78">78%</meter>
+              </li>
+            </ul>
+
+            <div class="toolkit">
+              <h3 class="toolkit-heading">Daily Toolkit</h3>
+              <ul class="tool-tags" aria-label="Core engineering toolkit">
+                <li>CSS Subgrid</li>
+                <li>Container Queries</li>
+                <li>Node.js</li>
+                <li>Vitest</li>
+                <li>OpenTelemetry</li>
+                <li>Docker</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="activity-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="activity-heading" class="section-heading">Activity Timeline</h2>
+                <p class="section-subtitle">Recent engineering milestones &amp; releases</p>
+              </div>
+              <span class="meta-tag">Live Feed</span>
+            </div>
+
+            <ol class="activity-timeline">
+              <li class="activity-item">
+                <span class="activity-marker marker-ok" aria-hidden="true">✓</span>
+                <div class="activity-content">
+                  <h3>Deployed <code>api-gateway</code> v4.18.2</h3>
+                  <p>Promoted commit <code>9f3a21c</code> to <code>prod-us-east-1</code> with zero dropped requests.</p>
+                  <time datetime="2026-12-15T11:45:00+05:30">Today, 11:45 IST</time>
+                </div>
+              </li>
+              <li class="activity-item">
+                <span class="activity-marker marker-accent" aria-hidden="true">◆</span>
+                <div class="activity-content">
+                  <h3>Published design-token contrast audit</h3>
+                  <p>Verified light/dark parity and <code>forced-colors: active</code> outlines across dashboard panels.</p>
+                  <time datetime="2026-12-15T09:30:00+05:30">Today, 09:30 IST</time>
+                </div>
+              </li>
+              <li class="activity-item">
+                <span class="activity-marker marker-warn" aria-hidden="true">!</span>
+                <div class="activity-content">
+                  <h3>Investigated <code>edge-cache</code> TTL timeout</h3>
+                  <p>Runner #04 flagged <code>cache-ttl.spec.ts</code> timeout during integration suite run.</p>
+                  <time datetime="2026-12-14T18:15:00+05:30">Yesterday, 18:15 IST</time>
+                </div>
+              </li>
+              <li class="activity-item">
+                <span class="activity-marker marker-ok" aria-hidden="true">●</span>
+                <div class="activity-content">
+                  <h3>Shipped Orbit Analytics telemetry cards</h3>
+                  <p>Migrated KPI summaries to container-query breakpoints and <code>tabular-nums</code>.</p>
+                  <time datetime="2026-12-13T16:20:00+05:30">Dec 13, 16:20 IST</time>
+                </div>
+              </li>
+            </ol>
+          </section>
+        </div>
 
         <section class="kpi-section" aria-labelledby="kpi-heading">
           <h2 id="kpi-heading" class="section-heading">Key Metrics (Last 24h)</h2>

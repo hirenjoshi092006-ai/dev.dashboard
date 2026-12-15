@@ -27,6 +27,8 @@
   --err-light: #991b1b;
   --err-bg-light: #fee2e2;
   --hero-glow-light: #dbeafe;
+  --accent-soft-light: #dbeafe;
+  --meter-end-light: #3b82f6;
 
   /* Dark palette */
   --bg-canvas-dark: #0b111b;
@@ -44,6 +46,8 @@
   --err-dark: #fca5a5;
   --err-bg-dark: #7f1d1d;
   --hero-glow-dark: #1e293b;
+  --accent-soft-dark: #1e3a8a;
+  --meter-end-dark: #93c5fd;
 
   /* Default semantic tokens (fallback for browsers without light-dark()) */
   --bg-canvas: var(--bg-canvas-light);
@@ -61,6 +65,8 @@
   --status-err: var(--err-light);
   --status-err-bg: var(--err-bg-light);
   --hero-glow: var(--hero-glow-light);
+  --accent-soft: var(--accent-soft-light);
+  --meter-end: var(--meter-end-light);
 
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
@@ -95,6 +101,8 @@
     --status-err: var(--err-dark);
     --status-err-bg: var(--err-bg-dark);
     --hero-glow: var(--hero-glow-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --meter-end: var(--meter-end-dark);
   }
 }
 
@@ -121,6 +129,8 @@
     --status-err: light-dark(var(--err-light), var(--err-dark));
     --status-err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
     --hero-glow: light-dark(var(--hero-glow-light), var(--hero-glow-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --meter-end: light-dark(var(--meter-end-light), var(--meter-end-dark));
   }
 }
 
@@ -1076,6 +1086,169 @@
     min-block-size: var(--target-size);
   }
 
+  /* Skills Meters & Activity Timeline */
+  .skills-activity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  @container dashboard (inline-size >= 54rem) {
+    .skills-activity-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .skill-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .skill-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-block-end: var(--space-2);
+    font-size: 0.9375rem;
+  }
+
+  .skill-heading label {
+    font-weight: 600;
+    min-inline-size: 0;
+  }
+
+  .skill-heading > span {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .skill-meter {
+    display: block;
+    inline-size: 100%;
+    block-size: 0.625rem;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--bg-subtle);
+    overflow: clip;
+  }
+
+  .skill-meter::-webkit-meter-bar {
+    block-size: 0.625rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--bg-subtle);
+  }
+
+  .skill-meter::-webkit-meter-optimum-value {
+    border-radius: 999px;
+    background: linear-gradient(to right var(--in-oklab), var(--accent), var(--meter-end));
+  }
+
+  .skill-meter::-moz-meter-bar {
+    border-radius: 999px;
+    background: linear-gradient(to right var(--in-oklab), var(--accent), var(--meter-end));
+  }
+
+  .toolkit {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .toolkit-heading {
+    font-size: 0.9375rem;
+    margin-block-end: var(--space-3);
+  }
+
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tool-tags li {
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    font-size: 0.8125rem;
+  }
+
+  .activity-timeline {
+    display: grid;
+  }
+
+  .activity-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .activity-item:not(:last-child) {
+    padding-block-end: var(--space-5);
+  }
+
+  .activity-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 2rem;
+    inset-block-end: 0;
+    inset-inline-start: 0.9375rem;
+    inline-size: 2px;
+    background-color: var(--border-subtle);
+  }
+
+  .activity-marker {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .marker-ok {
+    color: var(--status-ok);
+    background-color: var(--status-ok-bg);
+  }
+
+  .marker-accent {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .marker-warn {
+    color: var(--status-warn);
+    background-color: var(--status-warn-bg);
+  }
+
+  .activity-content h3 {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    margin-block-end: var(--space-1);
+  }
+
+  .activity-content p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .activity-content time {
+    display: block;
+    margin-block-start: var(--space-1);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
   @media (forced-colors: active) {
     .nav-list a[aria-current="page"] {
       border: 2px solid Highlight;
@@ -1091,8 +1264,22 @@
     .panel,
     .badge,
     .log-pre,
+    .skill-meter,
+    .activity-marker,
     .side-nav[popover] {
       border: 1px solid CanvasText;
+    }
+
+    .activity-item:not(:last-child)::before {
+      background-color: CanvasText;
+    }
+
+    .skill-meter::-webkit-meter-optimum-value {
+      background: Highlight;
+    }
+
+    .skill-meter::-moz-meter-bar {
+      background: Highlight;
     }
   }
 }
