@@ -163,6 +163,16 @@
     scroll-padding-block-start: calc(var(--topbar-offset) + env(safe-area-inset-top, 0px));
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :where(section, div)[id] {
+    scroll-margin-block-start: calc(var(--topbar-offset) + env(safe-area-inset-top, 0px));
+  }
+
   body {
     overflow-wrap: break-word;
   }
@@ -512,20 +522,29 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .sidebar.has-popover-nav .side-nav[popover] {
+      transform-origin: top right;
       opacity: 0;
+      scale: 0.96;
       translate: 0 -0.35rem;
-      transition: opacity 0.16s ease, translate 0.16s ease, display 0.16s ease, overlay 0.16s ease;
+      transition:
+        opacity 0.16s ease-out,
+        scale 0.16s ease-out,
+        translate 0.16s ease-out,
+        display 0.16s ease-out,
+        overlay 0.16s ease-out;
       transition-behavior: allow-discrete;
     }
 
     .sidebar.has-popover-nav .side-nav:is(:popover-open, .\:popover-open) {
       opacity: 1;
+      scale: 1;
       translate: 0 0;
     }
 
     @starting-style {
       .sidebar.has-popover-nav .side-nav:is(:popover-open, .\:popover-open) {
         opacity: 0;
+        scale: 0.96;
         translate: 0 -0.35rem;
       }
     }
@@ -1512,6 +1531,45 @@
     .app-footer {
       flex-direction: column;
       align-items: flex-start;
+    }
+  }
+
+  /* Non-spatial hover & focus transitions remain active across motion preferences */
+  :where(.nav-list a, .btn-primary, .btn-secondary, .search-form button, .panel-link, .footer-links a) {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  :where(.btn-secondary, .search-form button):hover:not(:disabled) {
+    border-color: var(--accent);
+    background-color: var(--bg-surface);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  :where(.panel-link, .footer-links a):hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button, .btn-primary, .btn-secondary) {
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 120ms ease-out;
+    }
+
+    :where(button, .btn-primary, .btn-secondary):active:not(:disabled) {
+      scale: 0.98;
+    }
+
+    .static-profile-card {
+      animation: card-enter 320ms ease-out both;
+    }
+  }
+
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
     }
   }
 
