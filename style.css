@@ -1249,6 +1249,221 @@
     font-size: 0.8125rem;
   }
 
+  /* Demo Contact Form */
+  .contact-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 3cqi, 2rem);
+  }
+
+  @container dashboard (inline-size >= 54rem) {
+    .contact-section {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    }
+  }
+
+  .contact-copy {
+    display: grid;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+
+  .contact-copy .section-heading {
+    margin-block-end: 0;
+    font-size: 1.25rem;
+  }
+
+  .contact-description {
+    max-inline-size: 46ch;
+    color: var(--text-muted);
+  }
+
+  .contact-note {
+    margin-block-start: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-canvas);
+  }
+
+  .contact-note h3 {
+    font-size: 0.9375rem;
+    margin-block-end: var(--space-1);
+  }
+
+  .contact-note p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-4);
+    min-inline-size: 0;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @container dashboard (inline-size >= 38rem) {
+    .form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .form-field {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .form-field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .contact-form :where(input:not([type="radio"], [type="checkbox"]), textarea, select) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 48px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  .contact-form textarea {
+    min-block-size: 7.5rem;
+    resize: vertical;
+  }
+
+  .contact-form :where(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--status-err);
+  }
+
+  .error-msg {
+    display: none;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--status-err);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .contact-form :where(input, textarea, select):is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+    display: flex;
+  }
+
+  .field-help,
+  .form-requirements {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .radio-fieldset {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .radio-fieldset legend {
+    padding-inline: var(--space-2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-block-start: var(--space-1);
+  }
+
+  .radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--target-size);
+  }
+
+  .radio-option input[type="radio"] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .radio-option label {
+    cursor: pointer;
+    font-size: 0.9375rem;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .form-notice:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--status-ok);
+    border-radius: var(--radius-sm);
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok);
+  }
+
+  .form-notice-copy h3 {
+    font-size: 0.9375rem;
+    margin-block-end: var(--space-1);
+  }
+
+  .form-notice-copy p {
+    font-size: 0.875rem;
+  }
+
+  /* Portfolio Footer */
+  .footer-meta {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .footer-credit {
+    color: var(--text-primary);
+  }
+
+  .footer-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+  }
+
   @media (forced-colors: active) {
     .nav-list a[aria-current="page"] {
       border: 2px solid Highlight;
@@ -1266,6 +1481,9 @@
     .log-pre,
     .skill-meter,
     .activity-marker,
+    .contact-note,
+    .radio-fieldset,
+    .form-notice,
     .side-nav[popover] {
       border: 1px solid CanvasText;
     }
