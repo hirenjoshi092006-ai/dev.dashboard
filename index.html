@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
+  <script>
+  try {
+    document.querySelector('meta[name="color-scheme"]').content =
+      localStorage.getItem("color-scheme") ?? "light dark";
+  } catch {}
+  </script>
   <title>Engineering Overview | DevPulse</title>
   <link rel="stylesheet" href="styles.css">
   <script src="shell.js" defer></script>
@@ -138,6 +144,21 @@
             <button type="submit">Search</button>
           </form>
         </search>
+        <button type="button" class="btn-secondary theme-toggle" id="theme-toggle">
+          <span class="theme-option theme-to-dark">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" />
+            </svg>
+            <span class="visually-hidden">Switch to </span><span>Dark mode</span>
+          </span>
+          <span class="theme-option theme-to-light">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+            <span class="visually-hidden">Switch to </span><span>Light mode</span>
+          </span>
+        </button>
         <button type="button" class="btn-primary">+ New Deploy</button>
       </div>
     </header>

@@ -2,6 +2,51 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
 }
 
+// Two-state color-scheme toggle (system default vs. literal override)
+const themeToggle = document.getElementById("theme-toggle");
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+
+if (themeToggle && colorSchemeMeta) {
+  const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const readStoredScheme = () => {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const applyScheme = (scheme) => {
+    colorSchemeMeta.content = scheme ?? "light dark";
+  };
+
+  themeToggle.addEventListener("click", () => {
+    const system = darkSchemeQuery.matches ? "dark" : "light";
+    const current = readStoredScheme() ?? system;
+    const target = current === "dark" ? "light" : "dark";
+
+    if (target !== system) {
+      try {
+        localStorage.setItem("color-scheme", target);
+      } catch {}
+      applyScheme(target);
+    } else {
+      try {
+        localStorage.removeItem("color-scheme");
+      } catch {}
+      applyScheme(null);
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme") {
+      applyScheme(readStoredScheme());
+    }
+  });
+}
+
 const sidebar = document.getElementById("sidebar");
 const nav = document.getElementById("workspace-menu");
 const menuButton = sidebar?.querySelector(".menu-button");

@@ -3,6 +3,14 @@
 :root {
   color-scheme: light dark;
 
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
 
@@ -587,6 +595,44 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font: inherit;
+  }
+
+  .theme-toggle {
+    gap: var(--space-2);
+    white-space: nowrap;
+  }
+
+  .theme-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .theme-option svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .theme-to-light {
+    display: none;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-dark {
+    display: none;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light {
+    display: inline-flex;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-dark {
+      display: none;
+    }
+
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-light {
+      display: inline-flex;
+    }
   }
 
   .search-form button,
@@ -1524,8 +1570,8 @@
       inline-size: 100%;
     }
 
-    .topbar-actions > .btn-primary {
-      inline-size: 100%;
+    .topbar-actions > :is(.theme-toggle, .btn-primary) {
+      flex: 1 1 auto;
     }
 
     .app-footer {
