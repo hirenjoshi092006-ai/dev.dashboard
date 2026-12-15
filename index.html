@@ -191,8 +191,8 @@
         <section class="portfolio-section" id="portfolio-projects" aria-labelledby="portfolio-heading">
           <div class="panel-header">
             <div>
-              <h2 id="portfolio-heading" class="section-heading">Featured Portfolio Work</h2>
-              <p class="section-subtitle">Static showcase cards with local SVG previews</p>
+              <h2 id="portfolio-heading" class="section-heading">Featured Portfolio Projects</h2>
+              <p class="section-subtitle">Selected builds with local SVG previews and native architecture disclosures</p>
             </div>
             <span class="meta-tag">3 Selected Builds</span>
           </div>
@@ -217,9 +217,20 @@
               </p>
               <ul class="project-tags" aria-label="Technologies used in Folio Studio">
                 <li>HTML5</li>
-                <li>CSS Subgrid</li>
+                <li>CSS Grid</li>
                 <li>SVG</li>
               </ul>
+              <details class="project-details">
+                <summary>Architecture &amp; build notes</summary>
+                <div class="project-notes">
+                  <p>
+                    <strong>Layout:</strong> Built with fluid <code>clamp()</code> display typography, logical spacing tokens, and zero runtime JavaScript.
+                  </p>
+                  <p>
+                    <strong>Accessibility:</strong> Verified WCAG AA contrast across light and dark color schemes with high-visibility <code>:focus-visible</code> outlines.
+                  </p>
+                </div>
+              </details>
             </article>
 
             <article class="project-card">
@@ -244,6 +255,17 @@
                 <li>Tabular UI</li>
                 <li>WCAG AA</li>
               </ul>
+              <details class="project-details">
+                <summary>Architecture &amp; telemetry notes</summary>
+                <div class="project-notes">
+                  <p>
+                    <strong>Metrics:</strong> Paired SVG trend visualizations with semantic text summaries and <code>tabular-nums</code> alignment.
+                  </p>
+                  <p>
+                    <strong>Responsiveness:</strong> Adapts KPI cards and chart density via <code>@container</code> inline-size queries instead of viewport hacks.
+                  </p>
+                </div>
+              </details>
             </article>
 
             <article class="project-card">
@@ -268,6 +290,17 @@
                 <li>Containment</li>
                 <li>Popover API</li>
               </ul>
+              <details class="project-details">
+                <summary>Architecture &amp; interaction notes</summary>
+                <div class="project-notes">
+                  <p>
+                    <strong>Performance:</strong> Isolated column mutations using <code>content-visibility: auto</code> to avoid full-page reflows.
+                  </p>
+                  <p>
+                    <strong>Overlays:</strong> Card quick-actions rely on the native HTML Popover API with Escape and light-dismiss support.
+                  </p>
+                </div>
+              </details>
             </article>
           </div>
         </section>
